@@ -1,5 +1,5 @@
 <template>
-  <DemoView :initial-demo="initialDemo" :fullscreen="fullscreen" :demos="demos" />
+  <DemoView :initial-demo="initialDemo" :fullscreen="true" :demos="demos" />
 </template>
 
 <script setup lang="ts">
@@ -18,7 +18,22 @@ const demos = ref<Demo[]>([])
 onMounted(async () => {
   const res = await fetchDemos()
   if (Array.isArray(res)) {
-    demos.value = res as Demo[]
+    console.log({ res })
+
+    demos.value = [
+      ...(res as Demo[]),
+      {
+        image: '/thumbnails/traffic-twin.png',
+        title: {
+          en: 'Traffic Twin',
+        },
+        description: {
+          en: 'traffic simulation',
+        },
+        slug: 'traffic-twin',
+        url: 'http://localhost:5173',
+      },
+    ]
   } else {
     console.error('Unexpected response format:', res)
     demos.value = []

@@ -81,7 +81,8 @@ interface Props {
 
 const props = defineProps<Props>()
 const isClient = ref(false)
-const isFullscreenMode = import.meta.env.VITE_FULLSCREEN === 'true'
+const isFullscreenMode = true
+// const isFullscreenMode = import.meta.env.VITE_FULLSCREEN === 'true'
 const isDialogOpen = ref(false)
 const selectedDemoUrl = ref<string | null>(null)
 const isMaximized = ref(false)

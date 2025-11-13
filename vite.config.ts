@@ -1,9 +1,20 @@
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import path from 'path'
+import dts from 'vite-plugin-dts'
 
 export default defineConfig(({ mode }) => ({
-  plugins: [vue()],
+  plugins: [
+    vue(),
+    // Only generate types for library build
+    mode === 'lib' &&
+      dts({
+        insertTypesEntry: true, // Add types entry to package.json
+        outDir: 'dist-lib', // Emit .d.ts files to dist-lib/
+        include: ['src/**/*', 'types/**/*'], // Include src/ and types/
+        entryRoot: 'src', // Base for relative paths in .d.ts files
+      }),
+  ].filter(Boolean),
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
@@ -12,6 +23,10 @@ export default defineConfig(({ mode }) => ({
   server: {
     historyApiFallback: true,
     port: 3000, // Specify the port
+    cors: true,
+    headers: {
+      'X-Frame-Options': 'ALLOWALL',
+    },
     open: true, // Automatically open the app in the browser
   },
   build:
